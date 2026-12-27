@@ -1,5 +1,5 @@
 # ImageShift — SwiftUI 原生图片格式转换
-# 与 OnTime 共享同一套命令面：build / test / start / stop / restart / dev / clean / rebuild / package / notarize / release / inspect / preview
+# 与 OnTime 共享同一套命令面：build / test / check / start / stop / restart / dev / clean / rebuild / package / notarize / release / inspect / preview
 set shell := ["/bin/zsh", "-euo", "pipefail", "-c"]
 
 ROOT := justfile_directory()
@@ -20,6 +20,9 @@ build: stop
 # 测试转换核心、原生状态与界面渲染
 test:
     swift test --disable-sandbox --package-path "{{ ROOT }}"
+
+# 运行测试并构建应用（CI 与提交前使用）
+check: test build
 
 # 启动已构建的应用（首次使用先 just build）
 start:
