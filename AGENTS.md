@@ -18,12 +18,12 @@
 
 ### Swift 与架构边界
 
-- `Sources/ImageShiftCore` 负责格式定义、转换管线、体积与尺寸拟合、输出命名；不依赖 SwiftUI/AppKit。
-- `Sources/ImageShift` 负责 AppModel、导入/队列、设置与预设、界面；不直接调用 ImageIO/CWebP 编码图片。
+- `Sources/OneImageCore` 负责格式定义、转换管线、体积与尺寸拟合、输出命名；不依赖 SwiftUI/AppKit。
+- `Sources/OneImage` 负责 AppModel、导入/队列、设置与预设、界面；不直接调用 ImageIO/CWebP 编码图片。
 - `Sources/CWebP` 是 WebP C API 的 SwiftPM 包装，静态库来自 `Vendor/WebP`；保持其 `LICENSE`/`PATENTS` 与构建时复制进应用包的逻辑。
 - 预览与真实转换必须走同一条 `ConversionEngine` 管线；预览不得写文件。真实转换不修改原图，输出重名用 `_1` 等后缀，绝不覆盖现有文件。
 - 体积上限是硬约束：无法在最低尺寸/质量限制内达标时必须明确失败且不留下超限输出；取消时已完成的输出保留，未完成文件要清理。
-- 转换全程本地进行，不新增网络能力；不持久化图片内容或队列，只保存设置与预设（`SettingsDocument` schemaVersion 1，位于 `~/Library/Application Support/ImageShift/settings.json`）。
+- 转换全程本地进行，不新增网络能力；不持久化图片内容或队列，只保存设置与预设（`SettingsDocument` schemaVersion 1，位于 `~/Library/Application Support/OneImage/settings.json`）。
 - 动画图片、损坏输入、符号链接或无效输出目录等错误必须有明确提示；设置文件损坏时不得静默覆盖。
 - 修改格式能力、体积拟合、元数据/透明策略或 ICO 行为时，同步更新测试与 [docs/architecture.md](docs/architecture.md)。
 - 测试在临时目录内构造图片，不读写用户真实文件；新增测试优先验证行为，不要为了测试暴露生产 API。

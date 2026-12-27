@@ -1,5 +1,5 @@
 import Foundation
-import ImageShiftCore
+import OneImageCore
 
 /// Read-only discovery. Never follows symlinks, and excludes app-created Converted folders.
 enum FolderImport {

@@ -1,4 +1,4 @@
-# ImageShift 开发规范
+# OneImage 开发规范
 
 ## 基本约定
 
@@ -8,11 +8,11 @@
 
 ## 代码组织
 
-- `Sources/ImageShiftCore`：格式定义与转换管线（`Models.swift`、`ConversionEngine.swift`）。
-- `Sources/ImageShift`：AppModel、队列与导入、设置与预设、SwiftUI 界面、对比视图。
+- `Sources/OneImageCore`：格式定义与转换管线（`Models.swift`、`ConversionEngine.swift`）。
+- `Sources/OneImage`：AppModel、队列与导入、设置与预设、SwiftUI 界面、对比视图。
 - `Sources/CWebP`：WebP C API 的 SwiftPM 包装与 module map。
 - `Vendor/WebP`：WebP 静态库、`LICENSE` 与 `PATENTS`。
-- `Tests/ImageShiftCoreTests`、`Tests/ImageShiftAppTests`：转换核心、AppModel 与渲染快照测试。
+- `Tests/OneImageCoreTests`、`Tests/OneImageAppTests`：转换核心、AppModel 与渲染快照测试。
 - `scripts/`：`build-app.sh`、`notarize-app.sh`、`Info.plist`、`MakeIcon.swift`、`rebuild-webp.mjs`。
 - `docs/`：构建、开发、架构文档与交互设计稿。
 
@@ -24,7 +24,7 @@
 - 预览和对比走与实际转换相同的编码管线，但不得写入图片文件。
 - 音频/动画处理不在当前范围；动画图片会被拒绝并提示。
 - 转换全程本地进行，不新增网络能力；不持久化图片内容或队列，只保存 `SettingsDocument`（schemaVersion 1）中的设置与预设。
-- 设置文件位于 `~/Library/Application Support/ImageShift/settings.json`；遇到损坏、过大或符号链接时不得静默覆盖。
+- 设置文件位于 `~/Library/Application Support/OneImage/settings.json`；遇到损坏、过大或符号链接时不得静默覆盖。
 - 格式能力以 `OutputFormat.isAvailable` 和运行时探测为准；WebP 编解码内置，其他格式取决于系统 ImageIO。
 - 修改转换、体积拟合、元数据/透明策略、ICO 或格式能力时，同步测试与 `docs/architecture.md`。
 
@@ -40,7 +40,7 @@
 
 - `ConversionEngineTests` 覆盖格式往返、体积上限、分辨率与最低质量限制、原图/已有输出保护、元数据与方向、WebP 透明与无损、动画拒绝、取消、并发输出命名与试转换不写文件。
 - `AppModelTests` 覆盖设置持久化、预设、队列保护、导入错误与取消、损坏设置、失败重试、批量统计、目录导入范围与原生渲染。
-- `DesignSnapshotTests` 使用 `NSHostingView` 渲染界面并把 PNG 写到 `/tmp/imageshift-design-*.png` 供人工检查；不要把这些文件提交进仓库。
+- `DesignSnapshotTests` 使用 `NSHostingView` 渲染界面并把 PNG 写到 `/tmp/oneimage-design-*.png` 供人工检查；不要把这些文件提交进仓库。
 - 测试在临时目录内构造图片，不读写用户的真实图片；不要为了测试暴露生产 API。
 
 ## PR 规范

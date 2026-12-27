@@ -1,6 +1,6 @@
 import AppKit
 import Foundation
-import ImageShiftCore
+import OneImageCore
 import SwiftUI
 import UniformTypeIdentifiers
 

@@ -1,5 +1,5 @@
-#ifndef IMAGESHIFT_WEBP_H
-#define IMAGESHIFT_WEBP_H
+#ifndef ONEIMAGE_WEBP_H
+#define ONEIMAGE_WEBP_H
 #include <stdint.h>
 #include <stddef.h>
 

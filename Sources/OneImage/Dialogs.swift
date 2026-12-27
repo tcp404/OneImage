@@ -1,5 +1,5 @@
 import AppKit
-import ImageShiftCore
+import OneImageCore
 import SwiftUI
 
 /// Shell shared by the overlays: 530 pt card on `#f8f9fc`, 24 pt padding.
@@ -113,7 +113,7 @@ struct AppSettingsDialog: View {
 
             DialogSection(title: "本地设置") {
                 dialogParagraph("仅保存转换选项和预设，不保存图片或队列。")
-                Text("~/Library/Application Support/ImageShift/settings.json")
+                Text("~/Library/Application Support/OneImage/settings.json")
                     .font(.system(size: 12, design: .monospaced))
                     .foregroundStyle(Color(hex: 0x4F6381))
                     .textSelection(.enabled)

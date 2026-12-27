@@ -1,4 +1,4 @@
-# ImageShift 架构规范
+# OneImage 架构规范
 
 ## 设计目标
 
@@ -11,9 +11,9 @@
 
 | 路径 | 职责 |
 | --- | --- |
-| `Sources/ImageShiftCore/Models.swift` | 输出格式、转换设置、导出位置、图片信息、结果与错误 |
-| `Sources/ImageShiftCore/ConversionEngine.swift` | 检查、解码、缩放、编码、体积拟合与输出写入 |
-| `Sources/ImageShift` | AppModel、导入与队列、设置/预设、SwiftUI 界面、对比视图、批量统计 |
+| `Sources/OneImageCore/Models.swift` | 输出格式、转换设置、导出位置、图片信息、结果与错误 |
+| `Sources/OneImageCore/ConversionEngine.swift` | 检查、解码、缩放、编码、体积拟合与输出写入 |
+| `Sources/OneImage` | AppModel、导入与队列、设置/预设、SwiftUI 界面、对比视图、批量统计 |
 | `Sources/CWebP` | WebP C API 的 SwiftPM 目标与 module map |
 | `Vendor/WebP` | `libwebp`/`libsharpyuv` 静态库及许可文件 |
 | `Tests/` | 转换核心、AppModel 与设计快照测试 |
@@ -21,8 +21,8 @@
 
 ## 依赖方向
 
-- `ImageShift` → `ImageShiftCore` → `CWebP` → `Vendor/WebP` 静态库。
-- `ImageShiftCore` 只依赖 Foundation、CoreGraphics、ImageIO、CWebP 等转换能力，不依赖 SwiftUI/AppKit。
+- `OneImage` → `OneImageCore` → `CWebP` → `Vendor/WebP` 静态库。
+- `OneImageCore` 只依赖 Foundation、CoreGraphics、ImageIO、CWebP 等转换能力，不依赖 SwiftUI/AppKit。
 - 界面不直接编解码图片；预览、对比与实际转换都通过 `ConversionEngine`。
 
 ## 转换管线
@@ -36,7 +36,7 @@
 ## 状态与持久化
 
 - `AppModel` 维护导入项、队列状态、批量进度/统计、设置与预设；转换在后台任务中执行，支持取消与失败项重试。
-- 设置由 `SettingsStore` 保存到 `~/Library/Application Support/ImageShift/settings.json`，格式为 `SettingsDocument`（schemaVersion 1），包含设置与预设，不包含图片内容和队列。
+- 设置由 `SettingsStore` 保存到 `~/Library/Application Support/OneImage/settings.json`，格式为 `SettingsDocument`（schemaVersion 1），包含设置与预设，不包含图片内容和队列。
 - 读取时拒绝符号链接和超过 2 MiB 的文件；保存使用原子写入并把权限设为 `0600`；写入失败通过 `persistenceError` 暴露。
 - 目录导入使用文件夹范围与书签式访问，一次最多导入 10,000 张；不扫描整块磁盘。
 
@@ -56,7 +56,7 @@
 
 - `ConversionEngineTests`：格式往返与能力探测、体积/分辨率/质量限制、失败不写文件、原图与既有输出保护、元数据与方向、WebP 透明/无损、动画拒绝、取消、并发命名、试转换不写文件。
 - `AppModelTests`：设置持久化与预设、队列保护、导入错误/取消、损坏设置、失败重试与统计、目录导入范围、原生渲染。
-- `DesignSnapshotTests`：渲染主要界面到 `/tmp/imageshift-design-*.png` 供人工对照设计稿。
+- `DesignSnapshotTests`：渲染主要界面到 `/tmp/oneimage-design-*.png` 供人工对照设计稿。
 
 ## 架构回归检查
 

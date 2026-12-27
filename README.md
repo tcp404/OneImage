@@ -1,12 +1,12 @@
-<p align="center"><img src="docs/app-icon.png" width="80" height="80" alt="ImageShift 图标"></p>
+<p align="center"><img src="docs/app-icon.png" width="80" height="80" alt="OneImage 图标"></p>
 
-# ImageShift
+# OneImage
 
 **在 Mac 上批量转换图片格式，原图不动。**
 
-ImageShift 是 OneImage 项目中的 macOS 原生图片格式转换工具。把一批图片拖进窗口，选好输出格式、体积上限和导出位置，剩下的交给它；转换全程在本机完成，不上传图片。
+OneImage 是一个 macOS 原生图片格式转换工具。把一批图片拖进窗口，选好输出格式、体积上限和导出位置，剩下的交给它；转换全程在本机完成，不上传图片。
 
-[下载 ImageShift](https://github.com/tcp404/OneImage/releases/latest) · [功能](#功能) · [使用](#使用) · [从源码运行](#从源码运行)
+[下载 OneImage](https://github.com/tcp404/OneImage/releases/latest) · [功能](#功能) · [使用](#使用) · [从源码运行](#从源码运行)
 
 [![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 
@@ -23,8 +23,8 @@ ImageShift 是 OneImage 项目中的 macOS 原生图片格式转换工具。把�
 
 ## 使用
 
-1. 从[发布页](https://github.com/tcp404/OneImage/releases/latest)下载 `ImageShift-macOS-arm64.zip` 并解压。
-2. 将 `ImageShift.app` 移到「应用程序」。
+1. 从[发布页](https://github.com/tcp404/OneImage/releases/latest)下载 `OneImage-macOS-arm64.zip` 并解压。
+2. 将 `OneImage.app` 移到「应用程序」。
 3. 启动后点击「添加图片」或「添加文件夹…」，也可以把图片或文件夹拖进窗口。
 4. 展开「转换设置」，选择输出格式、体积上限、尺寸与导出位置，然后点击「开始转换」。
 5. 完成后可以在 Finder 中显示结果；失败项可以单独重试。
@@ -38,7 +38,7 @@ ImageShift 是 OneImage 项目中的 macOS 原生图片格式转换工具。把�
 ```bash
 just test     # 运行转换核心、原生状态与界面渲染测试
 just check    # 运行测试并构建
-just build    # 编译并打包 dist/ImageShift.app
+just build    # 编译并打包 dist/OneImage.app
 just dev      # 构建并启动
 ```
 

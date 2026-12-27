@@ -1,4 +1,4 @@
-import ImageShiftCore
+import OneImageCore
 import SwiftUI
 
 // MARK: - Tab model

@@ -24,7 +24,7 @@ assignees: ''
 **环境**
 
 - macOS 版本:
-- ImageShift 版本:
+- OneImage 版本:
 - Mac 芯片: Apple Silicon
 - 涉及的输入格式与输出格式（如适用）:
 

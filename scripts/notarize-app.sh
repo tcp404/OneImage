@@ -1,8 +1,8 @@
 #!/bin/zsh
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APP="$ROOT/dist/ImageShift.app"
-ARCHIVE="$ROOT/dist/ImageShift-macOS-arm64.zip"
+APP="$ROOT/dist/OneImage.app"
+ARCHIVE="$ROOT/dist/OneImage-macOS-arm64.zip"
 : "${NOTARY_PROFILE:?请提供已获授权的钥匙串公证凭据配置名 NOTARY_PROFILE。}"
 [[ -d "$APP" ]] || { print -u2 "请先用已授权的 Developer ID Application 证书构建应用。"; exit 1; }
 SIGNATURE="$(codesign -dv --verbose=4 "$APP" 2>&1)"

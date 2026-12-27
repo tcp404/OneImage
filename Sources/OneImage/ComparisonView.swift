@@ -1,5 +1,5 @@
 import SwiftUI
-import ImageShiftCore
+import OneImageCore
 
 struct ComparisonRequest: Identifiable {
     let id = UUID()

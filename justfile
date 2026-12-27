@@ -1,9 +1,9 @@
-# ImageShift — SwiftUI 原生图片格式转换
+# OneImage — SwiftUI 原生图片格式转换
 # 与 OnTime 共享同一套命令面：build / test / check / start / stop / restart / dev / clean / rebuild / package / notarize / release / inspect / preview
 set shell := ["/bin/zsh", "-euo", "pipefail", "-c"]
 
 ROOT := justfile_directory()
-APP_NAME := "ImageShift"
+APP_NAME := "OneImage"
 APP_BUNDLE := ROOT + "/dist/" + APP_NAME + ".app"
 ARCHIVE := ROOT + "/dist/" + APP_NAME + "-macOS-arm64.zip"
 INSTALLED_APP := "/Applications/" + APP_NAME + ".app"
@@ -31,7 +31,7 @@ start:
 
 # 正常退出并等待取消清理；处理中的退出确认由应用显示，不强杀进程
 stop:
-    @xcrun swift -e 'import AppKit; import Foundation; let apps = NSRunningApplication.runningApplications(withBundleIdentifier: "{{ BUNDLE_ID }}"); for app in apps { guard app.terminate() else { fputs("无法请求正常退出 ImageShift。\n", stderr); exit(1) } }; let deadline = Date().addingTimeInterval(30); while apps.contains(where: { !$0.isTerminated }) { if Date() >= deadline { fputs("应用尚未退出：可能正在处理或等待确认；已中止后续操作，不会强杀进程。\n", stderr); exit(1) }; _ = RunLoop.current.run(mode: .default, before: Date().addingTimeInterval(0.1)) }; print(apps.isEmpty ? "ImageShift 未运行。" : "ImageShift 已正常退出。")'
+    @xcrun swift -e 'import AppKit; import Foundation; let apps = NSRunningApplication.runningApplications(withBundleIdentifier: "{{ BUNDLE_ID }}"); for app in apps { guard app.terminate() else { fputs("无法请求正常退出 OneImage。\n", stderr); exit(1) } }; let deadline = Date().addingTimeInterval(30); while apps.contains(where: { !$0.isTerminated }) { if Date() >= deadline { fputs("应用尚未退出：可能正在处理或等待确认；已中止后续操作，不会强杀进程。\n", stderr); exit(1) }; _ = RunLoop.current.run(mode: .default, before: Date().addingTimeInterval(0.1)) }; print(apps.isEmpty ? "OneImage 未运行。" : "OneImage 已正常退出。")'
 
 # 正常退出后重新启动
 restart: stop start
@@ -67,7 +67,7 @@ notarize: build
     zsh "{{ ROOT }}/scripts/notarize-app.sh"
 
 # 本机安装更新到 /Applications：已有同标识应用先完整备份，再更新并启动
-[confirm("将构建并更新 /Applications/ImageShift.app，已有应用会先备份。确认继续？")]
+[confirm("将构建并更新 /Applications/OneImage.app，已有应用会先备份。确认继续？")]
 release: build
     #!/bin/zsh
     set -euo pipefail
@@ -77,11 +77,11 @@ release: build
     if [[ -e "$installed" ]]; then
         [[ -d "$installed" && -w "$installed" ]] || { print -u2 "安装位置不是可写应用目录：$installed"; exit 1; }
         identifier="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$installed/Contents/Info.plist")"
-        [[ "$identifier" == "{{ BUNDLE_ID }}" ]] || { print -u2 "该目录不是 ImageShift，拒绝覆盖：$installed"; exit 1; }
-        backup="$(mktemp -d /Applications/ImageShift-backup.XXXXXX)"
-        cp -R "$installed" "$backup/ImageShift.app"
-        [[ -f "$backup/ImageShift.app/Contents/MacOS/ImageShift" ]] || { print -u2 "备份检查失败，未更新安装版。"; exit 1; }
-        print "旧版备份：$backup/ImageShift.app"
+        [[ "$identifier" == "{{ BUNDLE_ID }}" ]] || { print -u2 "该目录不是 OneImage，拒绝覆盖：$installed"; exit 1; }
+        backup="$(mktemp -d /Applications/OneImage-backup.XXXXXX)"
+        cp -R "$installed" "$backup/OneImage.app"
+        [[ -f "$backup/OneImage.app/Contents/MacOS/OneImage" ]] || { print -u2 "备份检查失败，未更新安装版。"; exit 1; }
+        print "旧版备份：$backup/OneImage.app"
     fi
     ditto "{{ APP_BUNDLE }}" "$installed"
     codesign --verify --strict "$installed"

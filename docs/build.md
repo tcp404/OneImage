@@ -1,4 +1,4 @@
-# ImageShift 构建系统
+# OneImage 构建系统
 
 ## 分层职责
 
@@ -13,8 +13,8 @@
 
 | 路径 | 说明 |
 | --- | --- |
-| `dist/ImageShift.app` | 本地构建与发布的应用包 |
-| `dist/ImageShift-macOS-arm64.zip` | `just package` 生成的发布压缩包 |
+| `dist/OneImage.app` | 本地构建与发布的应用包 |
+| `dist/OneImage-macOS-arm64.zip` | `just package` 生成的发布压缩包 |
 | `.build/` | SwiftPM 缓存与图标中间产物 |
 | `dist/SHA256SUMS` | 仅发布工作流生成 |
 
@@ -29,9 +29,9 @@
 | `just check` | `just test` + `just build`，提交前与 CI 默认检查 |
 | `just dev` | 构建并启动 |
 | `just inspect` | 检查架构、Info.plist、链接依赖与签名 |
-| `just package` | 生成 `dist/ImageShift-macOS-arm64.zip` |
+| `just package` | 生成 `dist/OneImage-macOS-arm64.zip` |
 | `just notarize` | 需要 `CODESIGN_IDENTITY` 与 `NOTARY_PROFILE`，显式确认后提交 Apple |
-| `just release` | 确认后备份并更新 `/Applications/ImageShift.app`；是本机安装更新，不是公证分发 |
+| `just release` | 确认后备份并更新 `/Applications/OneImage.app`；是本机安装更新，不是公证分发 |
 | `just clean` | 把 `.build/`、`dist/` 移到废纸篓（先正常退出应用） |
 | `just rebuild` | `clean` + `build` |
 | `just preview` | 打开 `docs/design/design-wireframe.html` |
@@ -54,7 +54,7 @@
 
 - `ci.yml`：PR 与 main 推送在 `macos-15`（Apple Silicon）runner 上安装 `just@1.59.0`，执行 `just check` 与 `just inspect`。
 - `release-please.yml`：根据 main 上的 Conventional Commits 生成发布 PR 和 `CHANGELOG.md`；创建 release 后调用 `release.yml`。
-- `release.yml`：检出标签 → 执行 `just check` 与 `just package`（注入版本）→ 上传 `dist/ImageShift-macOS-arm64.zip` → 生成 `SHA256SUMS` → 上传到 GitHub Release 草稿。
+- `release.yml`：检出标签 → 执行 `just check` 与 `just package`（注入版本）→ 上传 `dist/OneImage-macOS-arm64.zip` → 生成 `SHA256SUMS` → 上传到 GitHub Release 草稿。
 - 发布版本与 CHANGELOG 由 release-please 维护，不手改。
 
 ## 生成物边界

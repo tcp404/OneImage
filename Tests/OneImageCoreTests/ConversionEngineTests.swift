@@ -2,12 +2,12 @@ import XCTest
 import Foundation
 import CoreGraphics
 import ImageIO
-@testable import ImageShiftCore
+@testable import OneImageCore
 
 final class ConversionEngineTests: XCTestCase {
     private var directory: URL!
     override func setUpWithError() throws {
-        directory = FileManager.default.temporaryDirectory.appendingPathComponent("ImageShiftTests-\(UUID().uuidString)", isDirectory: true)
+        directory = FileManager.default.temporaryDirectory.appendingPathComponent("OneImageTests-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     }
     override func tearDownWithError() throws {

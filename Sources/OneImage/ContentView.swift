@@ -1,5 +1,5 @@
 import AppKit
-import ImageShiftCore
+import OneImageCore
 import SwiftUI
 import UniformTypeIdentifiers
 

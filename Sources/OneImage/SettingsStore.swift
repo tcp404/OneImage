@@ -1,5 +1,5 @@
 import Foundation
-import ImageShiftCore
+import OneImageCore
 
 /// Only preferences and named presets are stored. Never stores queue/image contents.
 struct SavedSettings: Codable, Equatable {
@@ -38,7 +38,7 @@ struct SettingsStore {
     let url: URL
     static var local: SettingsStore {
         let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("ImageShift", isDirectory: true)
+            .appendingPathComponent("OneImage", isDirectory: true)
         return SettingsStore(url: directory.appendingPathComponent("settings.json"))
     }
     func load() throws -> SettingsDocument? {

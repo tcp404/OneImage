@@ -7,7 +7,7 @@
   "force-tag-creation": true,
   "packages": {
     ".": {
-      "package-name": "ImageShift",
+      "package-name": "OneImage",
       "include-component-in-tag": false,
       "release-type": "simple",
       "changelog-path": "CHANGELOG.md"

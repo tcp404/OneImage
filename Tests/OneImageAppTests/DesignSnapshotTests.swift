@@ -2,8 +2,8 @@ import XCTest
 import AppKit
 import SwiftUI
 import ImageIO
-import ImageShiftCore
-@testable import ImageShift
+import OneImageCore
+@testable import OneImage
 
 /// Renders the real SwiftUI hierarchy at the design稿's window size so the
 /// native result can be compared against docs/design/design-wireframe.html.
@@ -13,7 +13,7 @@ final class DesignSnapshotTests: XCTestCase {
 
     override func setUp() async throws {
         _ = NSApplication.shared
-        directory = FileManager.default.temporaryDirectory.appendingPathComponent("ImageShiftSnapshot-\(UUID())")
+        directory = FileManager.default.temporaryDirectory.appendingPathComponent("OneImageSnapshot-\(UUID())")
     }
 
     override func tearDown() async throws {
@@ -63,7 +63,7 @@ final class DesignSnapshotTests: XCTestCase {
                 context.draw(source, in: CGRect(x: 0, y: 0, width: source.width, height: source.height))
                 if let converted = context.makeImage(),
                    let data = NSBitmapImageRep(cgImage: converted).representation(using: .png, properties: [:]) {
-                    try data.write(to: URL(fileURLWithPath: "/tmp/imageshift-design-\(name).png"))
+                    try data.write(to: URL(fileURLWithPath: "/tmp/oneimage-design-\(name).png"))
                 }
             }
         }

@@ -1,5 +1,5 @@
 import Foundation
-import ImageShiftCore
+import OneImageCore
 
 struct BatchStatistics {
     let succeeded: Int

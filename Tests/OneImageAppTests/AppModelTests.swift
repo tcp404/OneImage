@@ -2,8 +2,8 @@ import XCTest
 import AppKit
 import SwiftUI
 import ImageIO
-import ImageShiftCore
-@testable import ImageShift
+import OneImageCore
+@testable import OneImage
 
 @MainActor
 final class AppModelTests: XCTestCase {
@@ -56,7 +56,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertNil(model.sizeError)
     }
     func testImportDedupeConvertAndQueueProtection() async throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ImageShiftModel-\(UUID())")
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("OneImageModel-\(UUID())")
         defer { try? FileManager.default.removeItem(at: directory) }
         let input = try fixture(in: directory)
         let original = try Data(contentsOf: input)
@@ -81,7 +81,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(Set(model.completedOutputs).count, 2)
     }
     func testImportErrorAndCancelState() async throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ImageShiftModel-\(UUID())")
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("OneImageModel-\(UUID())")
         defer { try? FileManager.default.removeItem(at: directory) }
         let input = try fixture(in: directory)
         let invalid = directory.appendingPathComponent("invalid.heic")
@@ -98,7 +98,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertNotEqual(model.items.first?.status, .converting)
     }
     func testHiddenInvalidLimitAndFailureState() async throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ImageShiftModel-\(UUID())")
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("OneImageModel-\(UUID())")
         defer { try? FileManager.default.removeItem(at: directory) }
         let input = try fixture(in: directory)
         let model = AppModel(store: nil, probeCapabilities: false)
@@ -118,7 +118,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertTrue(model.completedOutputs.isEmpty)
     }
     func testPersistenceAndPresetLifecycleNoQueueStored() async throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ImageShiftPersistence-\(UUID())")
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("OneImagePersistence-\(UUID())")
         defer { try? FileManager.default.removeItem(at: directory) }
         let input = try fixture(in: directory)
         let store = SettingsStore(url: directory.appendingPathComponent("settings.json"))
@@ -149,7 +149,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertTrue(try store.load()!.presets.isEmpty)
     }
     func testCorruptSettingsDoNotGetSilentlyOverwritten() throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ImageShiftPersistence-\(UUID())")
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("OneImagePersistence-\(UUID())")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         let store = SettingsStore(url: directory.appendingPathComponent("settings.json"))
@@ -164,7 +164,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(try store.load()?.settings.format, .png)
     }
     func testRetryOnlyFailedAndStatisticsDoNotDoubleCount() async throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ImageShiftRetry-\(UUID())")
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("OneImageRetry-\(UUID())")
         defer { try? FileManager.default.removeItem(at: directory) }
         let first = try fixture(in: directory)
         let second = directory.appendingPathComponent("second.png")
@@ -192,7 +192,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(model.batchStatistics?.succeeded, 1)
     }
     func testFolderImportScopeAndNoFileChanges() async throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ImageShiftFolder-\(UUID())")
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("OneImageFolder-\(UUID())")
         defer { try? FileManager.default.removeItem(at: directory) }
         let input = try fixture(in: directory)
         let child = try fixture(in: directory.appendingPathComponent("child"))
@@ -226,7 +226,7 @@ final class AppModelTests: XCTestCase {
 
     func testNativeRenderingCollapsedAndSettings() async throws {
         _ = NSApplication.shared
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ImageShiftView-\(UUID())")
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("OneImageView-\(UUID())")
         defer { try? FileManager.default.removeItem(at: directory) }
         let input = try fixture(in: directory)
         let model = AppModel(store: nil, probeCapabilities: false)
@@ -243,7 +243,7 @@ final class AppModelTests: XCTestCase {
             if let bitmap = host.bitmapImageRepForCachingDisplay(in: host.bounds) {
                 host.cacheDisplay(in: host.bounds, to: bitmap)
                 if let data = bitmap.representation(using: .png, properties: [:]) {
-                    try data.write(to: URL(fileURLWithPath: open ? "/tmp/imageshift-native-settings.png" : "/tmp/imageshift-native-main.png"))
+                    try data.write(to: URL(fileURLWithPath: open ? "/tmp/oneimage-native-settings.png" : "/tmp/oneimage-native-main.png"))
                 }
             }
         }

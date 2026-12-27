@@ -35,12 +35,12 @@ final class ApplicationDelegate: NSObject, NSApplicationDelegate {
 
 @main
 @MainActor
-struct ImageShiftApp: App {
+struct OneImageApp: App {
     @NSApplicationDelegateAdaptor(ApplicationDelegate.self) private var applicationDelegate
     @StateObject private var model = AppModel()
 
     var body: some Scene {
-        Window("ImageShift · 图片转换", id: "main") {
+        Window("OneImage · 图片转换", id: "main") {
             ContentView(model: model)
                 .onAppear { applicationDelegate.model = model }
         }
